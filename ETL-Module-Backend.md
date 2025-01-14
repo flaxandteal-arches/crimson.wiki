@@ -1,6 +1,19 @@
 # Documentation: ETL Module Methods
 
-This document provides detailed descriptions and functionality explanations for the methods used in the ETL (Extract, Transform, Load) module. The ETL module supports data extraction, transformation, and validation workflows, ensuring proper data processing for graph-based resource management systems.
+The main backend functionality in terms of calling arches functionality is done through the:
+`import_single_csv_with_processing.py`
+
+This script contains several functions for getting data from arches as well as running doorstep modules.
+
+`read` - this is called when the csv file is initially uploaded and added. This will save the csv to the default storage
+
+`process` - this runs after the nodes have been selected and generate the errors
+
+`update_csv_data` - this updates the concept, resource and dates to the correct format. It reads the original csv, replaces the values and creates a new csv to upload
+
+`write` - this runs when the data is uploaded. It uses the fieldMapping and the csv to correctly upload the data to the model.
+
+`run_load_task` - this is the task that performs the database update. This can be run asynchronously or synchronously. For the current instance the async is not run as this causes issues when kubernetes pods need to talk to each other. 
 
 ## Methods
 
